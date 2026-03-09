@@ -1,0 +1,42 @@
+TITLE:
+Fox Winkinhofer, CSCI 200 Section F, Password Generator and Manager
+
+PROBLEM DESCRIPTION:
+This program generates and manages passwords. When generating passwords, it takes user preferences like length, inclusion of special characters, and numbers into account. 
+It also allows users to store generated passwords or their own passwords along with associated usernames and website/application names. 
+Users can retrieve, update, or delete saved passwords. The program saves entries to a file so the data stays between sessions and uses basic encryption on passwords in the passwords.txt file for security.
+
+PROGRAM DOCUMENTATION:
+Execute the program using ./password_manager. 
+It will display a menu with options for: (1) generating passwords, (2) adding entries, (3) viewing stored passwords, (4) retrieving a specific password, (5) deleting an entry, and (6) saving/exiting. 
+Users interact with the menu by selecting numbered choices and providing the necessary details for each section. Input validation ensures incorrect inputs are handled gracefully.
+Passwords are encrypted before being saved to passwords.txt and decrypted when loaded.
+
+CLASS DESCRIPTION:
+1. PasswordEntry Class:
+   - Encapsulates data for individual password entries, including the username, password, and website.
+   - Provides getter and setter methods for controlled access to private data members.
+
+2. PasswordManager Class:
+   - Manages a vector of PasswordEntry objects.
+   - Handles adding, retrieving, updating, and deleting entries.
+   - Implements file I/O for saving and loading data with XOR encryption for passwords.
+   - Includes functionality for generating random passwords based on user preferences.
+
+
+LIST DATA STRUCTURE:
+The program uses a std::vector to store PasswordEntry objects. 
+The vector provides dynamic resizing and efficient traversal, making it good for managing entries. Searching, adding, updating, and deleting entries are performed on this vector.
+
+FILE I/O:
+File I/O is incorporated for saving and loading password data in passwords.txt. 
+On startup the entries are read from the file, decrypted, and stored in the vector. 
+When the user saves and exits, the vector's data is encrypted and written back to the file. 
+File I/O ensures data persistence and is critical for user convenience.
+
+REFLECTIONS:
+This project showed me how important planning, structuring, and using incremental development to build a program step by step is. 
+Creating input validation and encryption helped me understand how to make programs more user friendly and secure. 
+Some challenges I faced were debugging file I/O operations and input validation. 
+In the future I would explore stronger encryption and could possibly implement a GUI. This project deepened my understanding of programming concepts and the value of iterative development.
+
